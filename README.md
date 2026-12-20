@@ -1,17 +1,19 @@
 <!-- METARANG-7LANG-HEADER-START -->
-<div dir="ltr" lang="en-US" itemscope itemtype="https://schema.org/SoftwareSourceCode">
+<!-- METARANG-DOC-REV: 2026-12-20T20:32:07Z | 882490eabb29 -->
+<div itemscope itemtype="https://schema.org/SoftwareSourceCode">
   <meta itemprop="name" content="WORLD-OF-METARANG / app-reactjs" />
   <meta itemprop="codeRepository" content="https://github.com/WORLD-OF-METARANG/app-reactjs" />
   <meta itemprop="programmingLanguage" content="JavaScript, JSX, React 19, Vite 7, MapLibre GL, Three.js, Nginx" />
   <meta itemprop="license" content="https://www.gnu.org/licenses/agpl-3.0" />
   <meta itemprop="version" content="AUDIT-v2026.12.19-R3" />
   <meta itemprop="inLanguage" content="en-US" />
+</div>
 
 ![Audit Version](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-audit-version.svg) ![40-Repo Readiness](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-stability.svg) ![8 Operational Flows](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-operational-flows.svg)
 
 **Official Languages (7/7):** [English](https://github.com/WORLD-OF-METARANG/app-reactjs/blob/main/README.md) · [فارسی](https://github.com/WORLD-OF-METARANG/app-reactjs/blob/main/docs/i18n/README.fa.md) · [العربية](https://github.com/WORLD-OF-METARANG/app-reactjs/blob/main/docs/i18n/README.ar.md) · [Русский](https://github.com/WORLD-OF-METARANG/app-reactjs/blob/main/docs/i18n/README.ru.md) · [简体中文](https://github.com/WORLD-OF-METARANG/app-reactjs/blob/main/docs/i18n/README.zh.md) · [Türkçe](https://github.com/WORLD-OF-METARANG/app-reactjs/blob/main/docs/i18n/README.tr.md) · [日本語](https://github.com/WORLD-OF-METARANG/app-reactjs/blob/main/docs/i18n/README.ja.md)
 
-> **Architectural Role** (`frontend-engineering` · `REPO-013`): Interactive 2D/3D citizen metaverse SPA (`world.metarang.com`) built with React 19 + Vite 7, MapLibre GL 6.9 + Three.js (`@react-three/fiber`), Socket.IO v4 real-time rooms, 12 React Context stores, 15 citizen domains, and MetaMask/WalletConnect wallet linking.
+> **Architectural Role (`frontend-engineering` · `REPO-013`):** this project is part of the Iranian national metaverse, MetaRang, aiming to develop a frontend platform that provides users with optimized, user-friendly access to its features. As part of the Behesht Supply Chain, it...
 <!-- METARANG-7LANG-HEADER-END -->
 
 # WORLD-OF-METARANG / `app-reactjs` (`REPO-013`)
@@ -202,5 +204,3 @@ All Pull Requests targeting `main` or `staging` are governed by `.github/workflo
 - **Vault 3 (`repo-topology`):** `topology/agents-guides/app-reactjs.GEMINI.md`
 - **Vault 4 (`executive-specs`):** `architecture/dossiers/frontend-engineering/app-reactjs-charter.md`
 - **Vault 5 (`metarang-media`):** `geo-dossiers/app-reactjs.md`
-
-</div>
