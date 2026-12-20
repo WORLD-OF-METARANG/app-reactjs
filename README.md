@@ -1,86 +1,206 @@
-# MetaRang Frontend Project
+<!-- METARANG-7LANG-HEADER-START -->
+<div dir="ltr" lang="en-US" itemscope itemtype="https://schema.org/SoftwareSourceCode">
+  <meta itemprop="name" content="WORLD-OF-METARANG / app-reactjs" />
+  <meta itemprop="codeRepository" content="https://github.com/WORLD-OF-METARANG/app-reactjs" />
+  <meta itemprop="programmingLanguage" content="JavaScript, JSX, React 19, Vite 7, MapLibre GL, Three.js, Nginx" />
+  <meta itemprop="license" content="https://www.gnu.org/licenses/agpl-3.0" />
+  <meta itemprop="version" content="AUDIT-v2026.12.19-R3" />
+  <meta itemprop="inLanguage" content="en-US" />
 
-## Table of Contents
+![Audit Version](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-audit-version.svg) ![40-Repo Readiness](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-stability.svg) ![8 Operational Flows](https://raw.githubusercontent.com/WORLD-OF-METARANG/audit-engine/main/badges/org-operational-flows.svg)
 
-- [Introduction](#introduction)
-- [Installation](#installation)
-- [Running the Project](#running-the-project)
-- [Contribution](#contribution)
-- [Development Rules](#development-rules)
-- [Code Quality and Security Checks](#code-quality-and-security-checks)
-- [FAQ](#faq)
+**Official Languages (7/7):** [English](https://github.com/WORLD-OF-METARANG/app-reactjs/blob/main/README.md) · [فارسی](https://github.com/WORLD-OF-METARANG/app-reactjs/blob/main/docs/i18n/README.fa.md) · [العربية](https://github.com/WORLD-OF-METARANG/app-reactjs/blob/main/docs/i18n/README.ar.md) · [Русский](https://github.com/WORLD-OF-METARANG/app-reactjs/blob/main/docs/i18n/README.ru.md) · [简体中文](https://github.com/WORLD-OF-METARANG/app-reactjs/blob/main/docs/i18n/README.zh.md) · [Türkçe](https://github.com/WORLD-OF-METARANG/app-reactjs/blob/main/docs/i18n/README.tr.md) · [日本語](https://github.com/WORLD-OF-METARANG/app-reactjs/blob/main/docs/i18n/README.ja.md)
 
-## Introduction
+> **Architectural Role** (`frontend-engineering` · `REPO-013`): Interactive 2D/3D citizen metaverse SPA (`world.metarang.com`) built with React 19 + Vite 7, MapLibre GL 6.9 + Three.js (`@react-three/fiber`), Socket.IO v4 real-time rooms, 12 React Context stores, 15 citizen domains, and MetaMask/WalletConnect wallet linking.
+<!-- METARANG-7LANG-HEADER-END -->
 
-This project is designed as part of the national Iranian metaverse known as **MetaRang**. The goal is to develop a frontend platform that provides users with access to the features of the Iranian national metaverse through an optimized and user-friendly interface. This project is part of the Behesht Supply Chain and aims to create a unique and innovative user experience in virtual and parallel worlds.
+# WORLD-OF-METARANG / `app-reactjs` (`REPO-013`)
 
-## Installation
+Official **Interactive Citizen Metaverse Web Application (SPA)** (`metaverse-rang@1.1.119`, `GNU AGPL-3.0-only`) powering `world.metarang.com` in the 40-repository **WORLD-OF-METARANG** ecosystem. Built on **React 19.0.0**, **Vite 7.3.1**, **React Router 8.5.3**, **MapLibre GL 6.9.0**, **Three.js / `@react-three/fiber`**, **Socket.IO 4.8.3**, and **i18next 27.2.10** (Nginx static container), it orchestrates parcel ownership, 3D land views, citizen profiles, dynasties, VOD documents, KYC verification, marketplace store, and Web3 wallet linking (verified against baseline commit `87e3b0572173d32959a24dd37bfa6c1c478a9098`).
 
-### 1. Clone the Repository
+---
 
-First, clone the repository to your system:
+## 1. Architectural Role & 4D Governance Taxonomy
 
-```bash
-git clone https://github.com/iranpsc/Metaverse-Rang-Front-React.git
+| Governance Dimension | Verified Ground-Truth Value | Evidence Source |
+| :--- | :--- | :--- |
+| **Repository ID & Slug** | `REPO-013` · `WORLD-OF-METARANG/app-reactjs` | `audit-engine/catalog/index-40-repos.json` |
+| **Package & Version** | `metaverse-rang@1.1.119 (React 19.0.0 / Vite 7.3.1 SPA)` (`AGPL-3.0-only`) | `package.json`, `LICENSE` |
+| **Science Branch** | `frontend-engineering` (`stage5a-portals`, Wave `MR-README-02-WAVE2`) | `technical-analysis.json` (`2.3.0`) |
+| **Execution Plane** | `Web-Portal-SSR-SPA · vite-spa-nginx-container` | `next.config.*` / `nginx.conf` / `Dockerfile` |
+| **Criticality & Readiness** | Tier-1-Mission-Critical · **83%** (`AUDIT-v2026.12.19-R3`) | `FORENSIC_DOSSIER.md` |
+| **Baseline Commit SHA** | `87e3b0572173d32959a24dd37bfa6c1c478a9098` (`origin/main`) | `git rev-parse origin/main` |
+| **Codebase Footprint** | `509` tracked files · `38,355` JS/JSX LOC (`325` `.jsx`, `33` `.js`) · `0` `.ts`/`.tsx` | Direct Git + AST scan |
+| **Exported Symbols & Tests** | **`190`** exported symbols (`359` modules) · **`0`** automated tests (`SEC-AR-04` P0 gap) | `code-graph/snapshots/repos/app-reactjs.symbols.json` |
+| **Mapped Bale Working Group** | `5619503559` (`repo:app-reactjs`) | `github-bale-router/kv-seed.json` |
+| **Atomic-Lock Peers** | `shared-sdk`, `core-microservices`, `sso-web`, `sso-core`, `i18n-engine`, `ui-ux`, `map-api`, `ci-actions` | `repo-topology/topology/edges.json` |
+
+---
+
+## 2. Cross-Repository Architecture & Execution Flows
+
+### 2.1 Cross-Repository Topology & Blast-Radius Flowchart
+
+```mermaid
+flowchart LR
+    subgraph Citizen["Citizen Browser (world.metarang.com)"]
+        UI["React 19 + Vite 7 SPA
+12 Context Providers · 15 Feature Domains"]
+        MAP["2D/3D Parcel Engine
+MapLibre GL 6.9 + Three.js / R3F + react-three-map"]
+        W3["Wallet Adapter
+MetaMask + WalletConnect v2.26 (Chain 1 -> 42161 Target)"]
+    end
+    subgraph Edge["Nginx Static Container (nginx.conf)"]
+        NGX["Port 80 SPA Fallback
+/assets immutable · /llms.txt · /.well-known/ard.json"]
+    end
+    subgraph Mesh["Upstream MetaRang Services"]
+        API["core-microservices
+https://api.metarang.com/api/"]
+        WS["websocket-gateway
+wss://ws.metarang.com/socket.io/"]
+        ADM["admin-panel
+admin.metarang.com/api/translations"]
+        SSO["sso-web / sso-core
+accounts.irpsc.com (auth/redirect)"]
+    end
+    NGX --> UI
+    UI --> MAP
+    UI --> W3
+    UI -->|"Bearer (localStorage)"| API
+    UI <-->|"Socket.IO v4"| WS
+    UI -->|"i18next cache"| ADM
+    UI -. "Legacy ?token= Callback" .-> SSO
 ```
 
-### 2. Navigate to the Project Directory
+### 2.2 Runtime Request & Authentication Sequence
 
-```bash
-cd Metaverse-Rang-Front-React
+```mermaid
+sequenceDiagram
+    autonumber
+    participant User as Citizen Browser
+    participant AuthMW as AuthMiddleware.jsx
+    participant Hook as useAuth.js / useRequest.js
+    participant Core as api.metarang.com
+    participant WS as ws.metarang.com (Socket.IO)
+    participant Wallet as MetaMask / WalletConnect
+
+    User->>Hook: Click Sign In -> GET auth/redirect?redirect_to=origin
+    Hook-->>User: Redirect to Central SSO (accounts.irpsc.com)
+    User->>AuthMW: Return to SPA with ?token=...&expires_at=...
+    AuthMW->>AuthMW: Strip URL params (history.replaceState) & store localStorage['user']
+    AuthMW->>Core: POST auth/me + GET user/wallet (Bearer token)
+    Core-->>AuthMW: Citizen Profile + Wallet Balances
+    AuthMW->>WS: Upgrade connectSocket(token) from public rooms to user:{id}
+    User->>Wallet: Link Wallet -> GET wallet/link/nonce -> personal_sign -> POST wallet/link
 ```
 
-### 3. Install Dependencies
+---
 
-```bash
-npm install
+## 3. Codebase Anatomy & Complete Key Exported Symbols
+
+| Module Path | LOC | Kind | Primary Exported Symbols / Role |
+| :--- | :---: | :--- | :--- |
+| `src/App.jsx` | 86 | `root` | `App` — composes 12 React Context providers (`Language`, `MapLands`, `Theme`, `User`, `Wallet`, `Follow`, `Map`, `AccountSecurity`, …) + Socket.IO lifecycle |
+| `src/layouts/map/Routers.jsx` | 354 | `router` | `Routers` — 45+ lazy-loaded routes across 15 domains (`documents`, `profile`, `settings`, `connectWallet`, `challenges`, `search`, `profit`, `verification`, `store`, `report`, `notifications`, `feature/:id`) |
+| `src/middleware/AuthMiddleware.jsx` | 159 | `auth` | `AuthMiddleware` — parses `?token=&expires_at=`, strips URL via `history.replaceState`, schedules session expiry (`SEC-AR-01` PKCE migration target) |
+| `src/hooks/useAuth.js` | 172 | `hook` | `useAuth` — `setUser`, `setUserWithToken`, `loadSession`, `logout`, `redirectToCentral` (`auth/redirect`) |
+| `src/hooks/useRequest.js` | 104 | `hook` | `BASE_URL`, `useRequest` — Axios wrapper injecting `Authorization: Bearer` & handling `401`/`410` (`SEC-AR-02` hardcoded prod URL) |
+| `src/hooks/useWalletLink.js` | 145 | `web3` | `useWalletLink` — MetaMask & WalletConnect v2.26 `personal_sign` flow (`SEC-AR-02`: hardcoded projectId & `CHAIN_IDS=[1]`) |
+| `src/services/socket.js` | 150 | `realtime` | `connectSocket`, `connectPublicSocket`, `disconnectSocket`, `onSocketEvent` — Socket.IO v4 public/authenticated upgrade |
+| `src/i18n/i18n.js` | 130 | `i18n` | `getLanguagesMeta`, `subscribeLanguagesMeta` — custom `i18next` backend with `localStorage` cache fetching `admin.metarang.com` |
+| `src/services/reducers/ThemeContext.jsx` | 45 | `theme` | `ThemeProviderContext`, `useTheme` — `styled-components` light/dark toggle (`SEC-AR-05`: defaults to `'light'`) |
+| `src/components/HtmlContent.jsx` | 45 | `security` | `HtmlContent` — DOMPurify-backed rich HTML renderer |
+| `nginx.conf` | 65 | `infra` | Port 80 SPA fallback, immutable `/assets/`, `/llms.txt`, `/.well-known/ard.json` (`SEC-AR-03`: zero CSP/HSTS headers) |
+| `vite.config.js` | 31 | `build` | Vite 7 + React + SVGR config (`sourcemap: 'hidden'`, requires 4GB heap in `package.json:build`) |
+| `.github/workflows/metarang-core.yml` | 61 | `workflow` | `MetaRang Unified Governance & CI` (`ci-actions@v2` 4-gate caller) |
+
+---
+
+## 4. Cross-Repo Contracts, SDK Bindings & Security Verification Matrix
+
+| Contract / Architecture Property | Verified Ground-Truth State | Cross-Repo Peer / Alignment Target |
+| :--- | :--- | :--- |
+| **SPA Routing & State Mesh** | `12` nested Context providers in `App.jsx` + `15` feature domains (`Routers.jsx`; duplicate `verification` route at lines `265,327`) | `core-microservices`, `map-api` |
+| **Authentication & Token Security** | `SEC-AR-01` (CRITICAL): `?token=` URL query handoff + `localStorage['user']` Bearer token; zero PKCE | `shared-sdk` (`TimeTunnelSsoClient`), `sso-core` (`MR-AR-01`) |
+| **Web3 Wallet & Chain Target** | `useWalletLink.js:14-15` hardcodes `WALLETCONNECT_PROJECT_ID` and `CHAIN_IDS = [1]` instead of Arbitrum One (`42161`) | `shared-sdk/web3` (`ARBITRUM_ONE_CHAIN_ID`), `MR-AR-02` |
+| **Real-Time Gateway Contract** | Socket.IO v4 (`src/services/socket.js`) connecting to `ws.metarang.com` / `dev-ws.metarang.com` with public + `user:{id}` rooms | `core-microservices/services/websocket-gateway` |
+| **i18n, Dark-Mode & SEO Meta** | `i18next` fetches `admin.metarang.com` with no `I18N_BUNDLE_SHA256` check; `ThemeContext` defaults `'light'`; placeholder meta in `index.html:9` | `i18n-engine`, `ui-ux` (`MR-AR-04`) |
+| **Automated Testing & Nginx CSP** | `SEC-AR-04`: `0` test files (`0` tests); `SEC-AR-03`: `nginx.conf` sets zero CSP/HSTS/X-Frame-Options headers | `MR-AR-02`, `MR-AR-03` in `task-hub` |
+
+### 4.1 Canonical Verification & Integration Snippet
+
+```js
+// Recommended alignment target (MR-AR-01 / MR-AR-02): PKCE SSO + Arbitrum One via shared-sdk
+import { TimeTunnelSsoClient } from "@world-of-metarang/shared-sdk/sso";
+import { ARBITRUM_ONE_CHAIN_ID } from "@world-of-metarang/shared-sdk/contracts";
+
+export const ssoClient = new TimeTunnelSsoClient({
+  clientId: import.meta.env.VITE_SSO_CLIENT_ID,
+  redirectUri: `${window.location.origin}/auth/callback`,
+});
+export const TARGET_CHAIN_ID = ARBITRUM_ONE_CHAIN_ID; // 42161
 ```
 
-## Running the Project
+---
 
-### 4. Run the Project
-
-To start the project in development mode:
+## 5. Exact Install, Sync, Build & Test Commands
 
 ```bash
+# 1. Install dependencies (Node.js 22 LTS)
+npm ci
+
+# 2. Static quality checks (ESLint, unused-code Knip, duplicate-code JSCPD)
+npm run lint
+npm run knip
+npm run jscpd
+
+# 3. Production Vite build (runs prebuild MapLibre worker copy + 4GB heap)
+npm run build
+
+# 4. Local development & production preview
 npm run dev
+npm run preview
 ```
 
-## Contribution
+---
 
-We welcome contributions that improve the project. Please follow these steps:
+## 6. Environment & Runtime Configuration Matrix
 
-1. **Fork the Project:** Fork the repository and work on your own copy.
-2. **Create a New Branch:** Create a separate branch for each feature or bug fix:
+| Environment Variable | Scope | Required | Verified Usage & Security Boundary |
+| :--- | :--- | :---: | :--- |
+| `VITE_WEBSOCKET_URL` / `VITE_SOCKET_URL` | `Client (Build/Runtime)` | `No` | Overrides hostname-based `ws.metarang.com` / `dev-ws.metarang.com` Socket.IO endpoint (`src/services/socket.js:18`). |
+| `VITE_API_BASE_URL` *(Planned `MR-AR-02`)* | `Client (Build)` | `Planned` | Replaces hardcoded `PROD_BASE_URL` & `DEV_BASE_URL` (`https://api.metarang.com/api/`) in `src/hooks/useRequest.js:11-12`. |
+| `VITE_WALLETCONNECT_PROJECT_ID` *(Planned `MR-AR-02`)* | `Client (Build)` | `Planned` | Replaces hardcoded WalletConnect ID in `src/hooks/useWalletLink.js:14`. |
+| `NODE_OPTIONS=--max-old-space-size=4096` | `Build Host` | `Built-in` | Configured inline in `package.json:build` to bundle MapLibre GL + Three.js + Turf. |
 
-   ```bash
-   git checkout -b feature-name
-   ```
+---
 
-3. **Regular Commits:** Use clear, descriptive commit messages:
+## 7. Zero-Override 4-Gate `ci-actions@v2` Governance
 
-   ```bash
-   git commit -m "Complete explanation of the change"
-   ```
+All Pull Requests targeting `main` or `staging` are governed by `.github/workflows/metarang-core.yml` invoking `WORLD-OF-METARANG/ci-actions@v2`. Inline scanner bypass annotations are banned (`Zero-Override`), all commits require DCO sign-off (`git commit -s`), and all files enforce strict LF (`\n`) line endings.
 
-4. **Submit a Pull Request:** Submit a pull request for review after checking your changes and following the project quality requirements.
+| Gate | Reusable Workflow (`ci-actions@v2`) | Enforced Checks & Invariants |
+| :--- | :--- | :--- |
+| **1. Governance** | `reusable-pr-governance.yml@v2` | Conventional Commit PR title, DCO `Signed-off-by`, valid `Task-UID`, `Citizen-ID` (`HM-\d{4,10}`), linked sub-issue & checked license boxes. |
+| **2. Auto-CI** | `reusable-auto-ci.yml@v2` + Domain Gates | Automated lint, TypeScript `tsc --noEmit`, unit/E2E verification, and framework quality suites. |
+| **3. Security Gate** | `reusable-security-gate.yml@v2` | Gitleaks secret scanning, Semgrep SAST, Trivy dependency/IaC scanning, 40-char Action SHA pinning, and AI Redteam. |
+| **4. AI Spec Gate** | `reusable-ai-spec-gate.yml@v2` | `gemini-spec-hard-gate` verifying issue acceptance criteria, `docs/tasks/<TASK-UID>/README.md`, and 5-KPI execution quality. |
 
-## Development Rules
+---
 
-All contributors are expected to follow these guidelines:
+## 8. `task-hub` Issue-First Workflow, XP Attribution & 5-Vault Links
 
-1. **Use Separate Branches:** Implement each feature or bug fix in a separate branch. The branch name should describe the change (for example, `feature-branch`).
-2. **Regular and Clear Commits:** Keep commits focused and use descriptive messages.
-3. **Review and Approval:** Pull requests must be reviewed by the development team before merging.
-4. **Adherence to Coding Standards:** Follow the project's configured linting and code-quality rules.
-5. **Code Cleanup:** Do not leave unnecessary, temporary, or test-only code in the project.
+1. Resolve the active Wave Hub Issue in `WORLD-OF-METARANG/task-hub` (Epic `#97` -> Wave 2 Hub `#101` for `MR-README-02-WAVE2`) and attach the repository sub-issue via the GitHub Sub-Issues API BEFORE pushing any branch.
+2. Sign every commit with `git commit -s` using Conventional Commits referencing `(<TASK-UID>)`, maintain full 7-language README parity, and document every deliverable in bilingual `docs/tasks/<TASK-UID>/README.md`.
+3. Open the Pull Request using the mandatory 4-section bilingual template (`Task-UID`, `Citizen-ID`, `Parent Hub Issue`, `Closes WORLD-OF-METARANG/<repo>#<num>`, and checked DCO/License boxes) so verified deliveries are recorded in the **XP Equity Ledger & Verified International Open-Source Resume**.
 
-## Code Quality and Security Checks
+### Synchronized 5 Governance Vault Artifacts (`AUDIT-v2026.12.19-R3`)
+- **Vault 1 (`audit-engine`):** `catalog/frontend-engineering/app-reactjs/FORENSIC_DOSSIER.md` & `technical-analysis.json` (`schema_version: 2.3.0`)
+- **Vault 2 (`code-graph`):** `snapshots/repos/app-reactjs.symbols.json`
+- **Vault 3 (`repo-topology`):** `topology/agents-guides/app-reactjs.GEMINI.md`
+- **Vault 4 (`executive-specs`):** `architecture/dossiers/frontend-engineering/app-reactjs-charter.md`
+- **Vault 5 (`metarang-media`):** `geo-dossiers/app-reactjs.md`
 
-Every pull request targeting `main` is checked by the automated **Code Quality** GitHub Actions workflow. It runs seven independent jobs: ESLint, Knip, jscpd, Semgrep, production build, Gitleaks, and OSV-Scanner. A failure in one job does not stop the others, but **all required jobs must pass for the workflow to pass**.
-
-See **[CODE_QUALITY.md](./CODE_QUALITY.md)** for the complete contributor guide, including each scanner's scope, exact CI command and thresholds, pass/fail criteria, how to interpret findings, local execution instructions, and remediation guidance.
-
-## FAQ
-
-If you encounter any problems or have questions, open an issue in the repository's GitHub Issues section and include the relevant error details.
+</div>
